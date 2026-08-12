@@ -1,0 +1,282 @@
+/* =====================================================
+   FolioHub — supplemental styles
+   (progress bars, timeline, cards, hovers: things theme.json
+   cannot express with block supports alone)
+   ===================================================== */
+
+/* ---------- General polish ---------- */
+body {
+	-webkit-font-smoothing: antialiased;
+}
+
+.fh-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--wp--preset--color--accent);
+	font-weight: 700;
+	font-size: 0.85rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.fh-eyebrow::before {
+	content: "";
+	width: 28px;
+	height: 3px;
+	background: var(--wp--preset--color--accent);
+	display: inline-block;
+	border-radius: 2px;
+}
+
+/* ---------- Sticky header ---------- */
+.fh-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: rgba(255, 255, 255, 0.92);
+	backdrop-filter: saturate(180%) blur(10px);
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+/* ---------- Hero ---------- */
+.fh-hero-card {
+	border-radius: var(--wp--custom--radius--large, 20px);
+	overflow: hidden;
+	box-shadow: var(--wp--custom--shadow--card, 0 10px 40px rgba(24,26,46,0.06));
+}
+.fh-hero-panel {
+	border-radius: var(--wp--custom--radius--large, 20px);
+	position: relative;
+	overflow: hidden;
+}
+.fh-hero-panel::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.18), transparent 55%);
+	pointer-events: none;
+}
+.fh-avatar-ring {
+	border-radius: 999px;
+	padding: 6px;
+	background: linear-gradient(135deg, var(--wp--preset--color--accent), var(--wp--preset--color--primary));
+	display: inline-block;
+}
+.fh-avatar-ring img {
+	border-radius: 999px;
+	display: block;
+	border: 4px solid #fff;
+	width: 72px;
+	height: 72px;
+	object-fit: cover;
+}
+
+/* ---------- Reusable avatar sizing (sizing lives in CSS, not in
+   fragile hand-written block "width/height" attributes) ---------- */
+.fh-about-avatar img {
+	width: 140px;
+	height: 140px;
+	object-fit: cover;
+	border-radius: 999px;
+	display: block;
+}
+.fh-avatar-sm img {
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 999px;
+	display: block;
+}
+
+/* ---------- Outline button variant for use on colored backgrounds ---------- */
+.fh-btn-outline-white .wp-block-button__link {
+	background: transparent;
+	border: 2px solid #fff;
+	color: #fff;
+}
+.fh-btn-outline-white .wp-block-button__link:hover {
+	background: #fff;
+	color: var(--wp--preset--color--primary);
+}
+
+/* ---------- Cards shared ---------- */
+.fh-card {
+	background: #fff;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--wp--custom--radius--medium, 14px);
+	box-shadow: var(--wp--custom--shadow--card, 0 10px 40px rgba(24,26,46,0.06));
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.fh-card:hover {
+	transform: translateY(-4px);
+	box-shadow: var(--wp--custom--shadow--card-hover, 0 20px 50px rgba(24,26,46,0.12));
+}
+
+/* ---------- Skills / progress bars ---------- */
+.fh-skill { margin-bottom: 1.5rem; }
+.fh-skill-label {
+	display: flex;
+	justify-content: space-between;
+	font-weight: 600;
+	font-size: 0.85rem;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	margin-bottom: 0.6rem;
+	color: var(--wp--preset--color--ink);
+}
+.fh-skill-track {
+	width: 100%;
+	height: 8px;
+	background: var(--wp--preset--color--surface-alt);
+	border-radius: 999px;
+	overflow: hidden;
+}
+.fh-skill-fill {
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--wp--preset--color--accent), var(--wp--preset--color--primary));
+}
+
+/* ---------- Stats strip ---------- */
+.fh-stats {
+	background: linear-gradient(135deg, var(--wp--preset--color--primary) 0%, #6a74f1 100%);
+	border-radius: var(--wp--custom--radius--large, 20px);
+}
+.fh-stat-icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.16);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 0.75rem;
+}
+.fh-stat-number {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 700;
+	font-size: 2.25rem;
+	color: #fff;
+	line-height: 1;
+}
+.fh-stat-label {
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 0.9rem;
+	margin-top: 0.35rem;
+}
+
+/* ---------- Services ---------- */
+.fh-service-icon {
+	width: 54px;
+	height: 54px;
+	border-radius: var(--wp--custom--radius--small, 8px);
+	background: var(--wp--preset--color--surface);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--wp--preset--color--accent);
+	margin-bottom: 1rem;
+}
+
+/* ---------- Experience timeline ---------- */
+.fh-timeline {
+	position: relative;
+	border-left: 2px solid var(--wp--preset--color--border);
+	margin-left: 8px;
+}
+.fh-timeline-item {
+	position: relative;
+	padding: 0 0 2.5rem 2rem;
+}
+.fh-timeline-item:last-child { padding-bottom: 0; }
+.fh-timeline-item::before {
+	content: "";
+	position: absolute;
+	left: -7px;
+	top: 4px;
+	width: 12px;
+	height: 12px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--accent);
+	box-shadow: 0 0 0 4px rgba(252, 103, 103, 0.15);
+}
+.fh-timeline-date {
+	color: var(--wp--preset--color--accent);
+	font-weight: 600;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+/* ---------- Portfolio filter / grid ---------- */
+.fh-portfolio-item {
+	border-radius: var(--wp--custom--radius--medium, 14px);
+	overflow: hidden;
+	position: relative;
+}
+.fh-portfolio-item img {
+	transition: transform 0.4s ease;
+	display: block;
+}
+.fh-portfolio-item:hover img {
+	transform: scale(1.06);
+}
+
+/* ---------- Pricing ---------- */
+.fh-pricing-card {
+	text-align: center;
+	border-radius: var(--wp--custom--radius--large, 20px);
+}
+.fh-pricing-card.is-featured {
+	background: linear-gradient(160deg, var(--wp--preset--color--primary), #6a74f1);
+	color: #fff;
+	transform: scale(1.04);
+}
+.fh-pricing-card.is-featured * { color: #fff !important; }
+.fh-pricing-card.is-featured .wp-block-button__link {
+	background: #fff !important;
+	color: var(--wp--preset--color--primary) !important;
+}
+
+/* ---------- Testimonials ---------- */
+.fh-testimonial {
+	position: relative;
+}
+.fh-testimonial::before {
+	content: "\201C";
+	font-family: Georgia, serif;
+	font-size: 4rem;
+	line-height: 1;
+	color: var(--wp--preset--color--surface-alt);
+	position: absolute;
+	top: -0.5rem;
+	left: 0;
+	z-index: 0;
+}
+
+/* ---------- Social icon buttons ---------- */
+.fh-social .wp-block-social-links a {
+	background: var(--wp--preset--color--surface) !important;
+}
+.fh-social .wp-block-social-links a:hover {
+	background: var(--wp--preset--color--accent) !important;
+}
+
+/* ---------- Responsive helpers ---------- */
+@media (max-width: 782px) {
+	.fh-hero-panel, .fh-hero-card { text-align: center; }
+	.fh-pricing-card.is-featured { transform: none; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.fh-card, .fh-portfolio-item img { transition: none; }
+}
+
+/* ---------- Focus visibility ---------- */
+a:focus-visible,
+button:focus-visible,
+.wp-block-button__link:focus-visible {
+	outline: 3px solid var(--wp--preset--color--primary);
+	outline-offset: 2px;
+}
